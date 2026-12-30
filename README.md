@@ -28,3 +28,9 @@ ORDER BY m.id, g.name;
 To try another dataset, replace `movies.csv` in a working copy. Keep the columns `movieId`, `title` and `genres`. Separate genres with `|`. The loader checks a temporary database before replacing the previous one. An invalid import, such as a duplicate movie ID, leaves the previous database intact.
 
 A separate local run imported 9,742 films, 19 genres and 22,050 film–genre links. Thirteen films had no known release year. I haven't included that CSV because redistribution rights are unclear. The four-row demo runs on its own.
+
+## Why I keep the empty genre
+
+After a second import the four sample films still have three genres and four film–genre links. An inner join drops *The Quiet Atlas*. A left join keeps that film with zero assigned genres. [The regression test](test_repeat.py) compares the actual rows after both imports and checks the foreign keys.
+
+Run the same checks as the repository workflow with `python -m unittest discover -v`. The loader uses only the Python standard library.
